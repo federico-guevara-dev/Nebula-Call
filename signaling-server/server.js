@@ -10,7 +10,7 @@ app.get('/health', (_req, res) => res.json({ status: 'ok', time: new Date().toIS
 app.get('/ice-config', (_req, res) => {
   res.set('Cache-Control', 'no-store');
   const appName = process.env.METERED_APP_NAME;
-  const apiKey = process.env.METERED_TURN_API_KEY;
+  const apiKey = process.env.METERED_TURN_API_KEY || process.env.METERED_SECRET_KEY;
   if (!appName || !apiKey) return res.status(503).json({ error: 'Credencial TURN no configurada' });
   fetch(`https://${appName}.metered.live/api/v1/turn/credentials?apiKey=${encodeURIComponent(apiKey)}`)
     .then(async response => {
