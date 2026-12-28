@@ -1,6 +1,6 @@
 window.NEBULA_SIGNALING = {
-  host: "127.0.0.1",
-  port: 9000,
+  host: "nebula-call.onrender.com",
+  port: 443,
   path: "/",
-  secure: false
+  secure: true
 };
