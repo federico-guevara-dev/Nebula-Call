@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NebulaCall</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <header><div class="brand">✦ NebulaCall</div><div id="status">Desconectado</div></header>
+  <main>
+    <section class="stage"><div id="tiles" class="tiles"><div class="video-wrap"><video id="localVideo" autoplay muted playsinline></video><div class="tile-name">Tú</div></div></div><span class="badge">1080p · WebRTC</span></section>
+    <aside>
+      <h2>Conectar</h2><p class="muted">Servidor incluido dentro del programa.</p>
+      <div class="idbox"><code id="myId">generando…</code><button id="copy">Copiar</button></div>
+      <h3>Amigos</h3><div id="contacts"></div><input id="friendName" placeholder="Nombre"><input id="friendId" placeholder="ID de tu amigo"><button id="addFriend">Añadir amigo</button><label class="photo-label">Foto de perfil<input type="file" id="friendPhoto" accept="image/*"></label>
+      <button class="primary" id="call">Llamar a seleccionados (máximo 2)</button>
+      <hr><h3>Controles</h3><div class="controls"><button id="mic">🎙️ Micrófono</button><button id="cam">📷 Cámara</button><button id="share">🖥️ Compartir pantalla + audio</button><button class="danger" id="hang">☎ Finalizar</button></div>
+      <hr><h3>Calidad de transmisión</h3>
+      <label>Resolución</label><select id="resolution"><option value="1080" selected>1080p</option><option value="720">720p</option><option value="1440">1440p</option><option value="2160">4K</option></select>
+      <label>Fotogramas por segundo</label><select id="fps"><option>24</option><option>30</option><option selected>60</option></select>
+      <label>Bitrate de video (Mbps)</label><select id="videoRate"><option>2</option><option>4</option><option selected>8</option><option>12</option><option>20</option><option>35</option></select>
+      <label>Bitrate de audio (kbps)</label><select id="audioRate"><option>64</option><option>96</option><option>128</option><option selected>192</option><option>256</option><option>320</option></select>
+      <label><input type="checkbox" id="screenAudio" checked style="width:auto;margin:0"> Incluir audio de pantalla</label>
+      <p id="hint" class="muted">Los valores reales dependen de la conexión y del dispositivo.</p>
+    </aside>
+  </main>
+  <script src="node_modules/peerjs/dist/peerjs.min.js"></script><script src="config.js"></script><script src="renderer.js"></script>
+</body></html>
