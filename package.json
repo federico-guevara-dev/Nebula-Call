@@ -4,8 +4,9 @@
   "description": "Llamadas de audio, video y pantalla con audio",
   "main": "main.js",
   "scripts": {
-    "start": "electron .",
+    "start": "npm --prefix signaling-server start",
     "start:server": "npm --prefix signaling-server start",
+    "start:desktop": "electron .",
     "dist": "electron-builder --win portable"
   },
   "devDependencies": {
