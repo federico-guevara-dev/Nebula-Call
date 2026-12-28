@@ -1,9 +1,23 @@
+# Dependencias
 node_modules/
 signaling-server/node_modules/
+
+# Archivos generados
 dist/
 out/
+build/
+coverage/
+*.tgz
+
+# Registros y temporales
 *.log
+logs/
+npm-debug.log*
+yarn-debug.log*
 .DS_Store
 Thumbs.db
+
+# Secretos locales
 .env
 .env.*
+!.env.example
