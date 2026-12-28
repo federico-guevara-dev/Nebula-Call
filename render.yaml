@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: nebula-call-signal
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix signaling-server
+    startCommand: npm --prefix signaling-server start
+    healthCheckPath: /health
