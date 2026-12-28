@@ -11,6 +11,6 @@ app.get('/health', (_req, res) => res.json({ status: 'ok', time: new Date().toIS
 const httpServer = app.listen(port, host, () => {
   console.log(`NebulaCall signaling activo en ${host}:${port}`);
 });
-PeerServer({ port, path: '/', server: httpServer, allow_discovery: true });
+PeerServer({ path: '/', server: httpServer, allow_discovery: true });
 
 process.on('SIGTERM', () => httpServer.close(() => process.exit(0)));
